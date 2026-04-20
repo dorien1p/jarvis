@@ -1,18 +1,18 @@
 # Jarvis Pi 🧠🎤
 
-An **offline AI voice assistant** running on a Raspberry Pi 4.
-Jarvis listens, processes locally, and responds with voice — no internet required after setup.
+An offline AI voice assistant running on a Raspberry Pi 4.
+Jarvis listens, processes locally, and responds with voice.
 
 ---
 
 ## ✨ Features
 
-* 🎤 Speech Recognition (Vosk)
-* 🧠 Local AI (Ollama + TinyLlama)
-* 🔊 Voice Output (espeak-ng / Piper)
-* ⚡ Instant Built-in Commands
-* 📴 Works Fully Offline
-* 🖥️ Optional GUI Interface
+* 🎤 Speech recognition (Vosk)
+* 🧠 Local AI (Ollama)
+* 🔊 Voice output (espeak-ng / Piper)
+* ⚡ Instant built-in commands
+* 📴 Fully offline after setup
+* 🖥️ Optional GUI
 
 ---
 
@@ -25,7 +25,7 @@ git clone https://github.com/dorien1p/jarvis.git
 cd jarvis
 ```
 
-### 2. Create Virtual Environment
+### 2. Setup Environment
 
 ```bash
 python3 -m venv venv
@@ -33,14 +33,14 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Install System Dependencies
+### 3. Install Dependencies
 
 ```bash
 sudo apt update
 sudo apt install espeak-ng portaudio19-dev python3-tk -y
 ```
 
-### 4. Download Speech Model
+### 4. Download Vosk Model
 
 ```bash
 mkdir -p models
@@ -67,53 +67,51 @@ python jarvis.py
 
 ## 🗣️ Commands
 
-Try saying:
-
-* jarvis hello
-* jarvis what time is it
-* jarvis what day is it
-* jarvis what is my ip address
-* stop listening
+* `jarvis hello`
+* `jarvis what time is it`
+* `jarvis what day is it`
+* `jarvis what is my ip address`
+* `jarvis what is the cpu temperature`
+* `stop listening`
 
 ---
 
 ## ⚡ Built-in Commands
 
-These run instantly without AI:
+Handled instantly (no AI delay):
 
 * Time & Date
 * IP Address
 * CPU Temperature
 * Uptime
 * Internet Status
+* Current User
 * Shutdown / Reboot
 
 ---
 
 ## 🧠 AI Mode
 
-For complex questions:
+Used only for complex questions:
 
-* jarvis tell me a joke
-* jarvis explain recursion
-
-Uses local AI model via Ollama.
+* `jarvis tell me a joke`
+* `jarvis explain recursion`
 
 ---
 
-## 🔊 Voice Options
+## 🔊 Voice Modes
 
-Fast Mode (default):
+**Fast Mode (default):**
 
-* espeak-ng → instant response
+* espeak-ng (instant response)
 
-Natural Mode:
+**Natural Mode:**
 
-* Piper → higher quality voice
+* Piper (better quality, slower)
 
 ---
 
-## 🖥️ GUI (Optional)
+## 🖥️ GUI
 
 ```bash
 python jarvis_gui.py
@@ -123,39 +121,141 @@ python jarvis_gui.py
 
 ## 🧪 Offline Capability
 
-Jarvis works fully offline using:
+Jarvis runs fully offline using:
 
-* Vosk (speech recognition)
-* Ollama (local AI)
-* espeak / Piper (speech)
+* Vosk
+* Ollama
+* espeak / Piper
 
 ---
 
-## 📦 Requirements
+## 📈 Weekly Progress Log
 
-* Raspberry Pi 4 (4GB recommended)
-* Raspberry Pi OS (64-bit)
-* USB microphone
-* Speaker or HDMI audio
+### Week 1 – System Setup
+
+* Installed Raspberry Pi OS
+* Connected monitor and verified display
+* Configured HDMI audio
+* Tested speaker output successfully
+
+---
+
+### Week 2 – Development Environment
+
+* Created project directory (`jarvis-pi`)
+* Set up Python virtual environment
+* Installed dependencies
+* Resolved package installation issues (PortAudio)
+
+---
+
+### Week 3 – Speech Recognition
+
+* Installed Vosk
+* Downloaded offline speech model
+* Detected USB microphone
+* Fixed invalid sample rate errors
+* Resolved input overflow issues
+* Implemented live speech recognition
+
+---
+
+### Week 4 – Speech Output
+
+* Installed Piper TTS
+* Verified voice output functionality
+* Identified delay in speech response
+* Switched to espeak-ng for faster performance
+
+---
+
+### Week 5 – AI Integration
+
+* Installed Ollama
+* Ran TinyLlama locally
+* Tested AI responses
+* Limited response length
+* Reduced unnecessary output (“yapping”)
+
+---
+
+### Week 6 – Performance Optimization
+
+* Replaced subprocess AI calls with Ollama API
+* Implemented model keep-alive
+* Reduced latency in responses
+* Optimized audio stream settings
+
+---
+
+### Week 7 – Command System
+
+* Implemented wake word detection (“jarvis”)
+* Added stop phrase functionality
+* Built command routing system
+* Added built-in commands:
+
+  * time
+  * date
+  * IP address
+  * uptime
+  * temperature
+  * internet check
+* Reduced dependency on AI for faster responses
+
+---
+
+### Week 8 – GUI & Finalization
+
+* Built Tkinter GUI interface
+* Added typed input support
+* Implemented start/stop listening buttons
+* Added real-time logs
+* Improved usability and stability
+
+---
+
+### Final Status
+
+* Speech Recognition ✅
+* Voice Output ✅
+* Local AI Integration ✅
+* Offline Functionality ✅
+* Command System ✅
+* GUI Interface ✅
+
+Jarvis is now a **fully functional offline voice assistant** running on Raspberry Pi 4.
 
 ---
 
 ## 🛠️ Troubleshooting
 
-* No mic input → run: python -m sounddevice
-* No audio → install portaudio19-dev
-* Slow speech → switch to espeak-ng
-* AI rambling → use limited model settings
+**No mic input**
+
+```bash
+python -m sounddevice
+```
+
+**No audio**
+
+```bash
+sudo apt install portaudio19-dev espeak-ng -y
+```
+
+**Slow speech**
+
+* Use espeak-ng instead of Piper
 
 ---
 
 ## 🧭 Future Improvements
 
-* Wake word detection
+* Wake word (hands-free)
 * Memory system
-* GPIO controls
-* Automation features
-* Enhanced GUI
+* GPIO hardware controls
+* Smarter automation
+* Improved voice quality
+* Enhanced GUI dashboard
 
 ---
 
